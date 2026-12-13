@@ -1,0 +1,10 @@
+{
+  "name": "perp-boy-paris-panic",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve -s . -l ${PORT:-3000}",
+    "start": "npx --yes serve -s . -l ${PORT:-3000}",
+    "build": "echo 'Static build ready'"
+  }
+}
