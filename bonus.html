@@ -861,7 +861,7 @@ function drawTitle(){
   const t=performance.now()/1000;
   fitTxt('PERP BOY',W/2,H*0.13,46,W-30,'#39d84a','#0a0618');
   fitTxt('PARIS PANIC',W/2,H*0.19,34,W-30,'#ffd040','#0a0618');
-  fitTxt('CHAMPS-ÉLYSÉES · LEVEL 1',W/2,H*0.235,13,W-40,'#bfc4ff');
+  fitTxt('CHAMPS-ÉLYSÉES · CHASE-CAM BONUS',W/2,H*0.235,13,W-40,'#bfc4ff');
   const cast=[['mackerel','#4fc3ff'],['lebiro','#ff3b5c'],['gendarme','#3a6cff'],['waiter','#ffffff'],['peddler','#ffd040'],['mime','#ffffff'],['blader1','#ff9a1f'],['blader3','#ff3fb4'],['rainbow1','rainbow'],['rainbow2','rainbow'],['rainbow3','rainbow'],['rabble','#c87a3a']];
   const cols=4,r=Math.min(W/cols*0.36,44);
   cast.forEach((c,i)=>{const x=W/2+((i%cols)-(cols-1)/2)*r*2.6,y=H*0.32+Math.floor(i/cols)*r*2.55+Math.sin(t*3+i)*3;badge(IMG[c[0]],x,y,r,c[1],t)});
