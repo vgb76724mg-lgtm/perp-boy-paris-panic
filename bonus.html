@@ -201,7 +201,7 @@ function buildPatterns(){
 /* ================= ASSETS ================= */
 const IMG={};
 ['blader1','blader3','rainbow1','rainbow2','rainbow3','gendarme','waiter','peddler','mime','mackerel','lebiro','rabble','gilets'].forEach(k=>{const i=new Image();i.src='assets/img/'+k+'.jpg';IMG[k]=i});
-const VOICE_FILES=['paris_1A','paris_1B','paris_2A','paris_2B','paris_3A','paris_3B','paris_4A','paris_4B','mackerel_A','mackerel_B','mackerel_title','lebiro_A1','lebiro_A2','lebiro_title','rabble_01','rabble_02','rabble_03','rabble_04','rabble_05','perp_what_the_fluff','perp_ave_some_onions','perp_mind_the_glue'];
+const VOICE_FILES=['paris_1A','paris_1B','paris_2A','paris_2B','paris_3A','paris_3B','paris_4A','paris_4B','mackerel_A','mackerel_B','mackerel_title','lebiro_A1','lebiro_A2','lebiro_title','rabble_01','rabble_02','rabble_03','rabble_04','rabble_05','perp_what_the_fluff','perp_ave_some_onions','perp_mind_the_glue','er_smell_fish'];
 
 /* ================= AUDIO ================= */
 const A={ctx:null,master:null,sfx:null,vox:null,buf:{},cur:null,curEnd:0,muteVox:false,music:null,musicOn:true,unlocked:false,loading:false,lastVoiceAt:-9};
@@ -232,6 +232,7 @@ function voice(k){
   const t=A.ctx.currentTime;if(t<A.curEnd+0.35)return false;
   const s=A.ctx.createBufferSource();s.buffer=A.buf[k];s.connect(A.vox);s.start();
   A.curEnd=t+A.buf[k].duration;
+  if((k==='mackerel_title'||k==='mackerel_A')&&A.buf.er_smell_fish&&t-(A.lastFish||-99)>14){A.lastFish=t;const due=A.buf[k].duration+1.0;A.curEnd=t+due+A.buf.er_smell_fish.duration;setTimeout(()=>{try{if(!A.ctx)return;const f=A.ctx.createBufferSource();f.buffer=A.buf.er_smell_fish;f.connect(A.vox);f.start()}catch(e){}},due*1000)} // Mackerel gag: Er... smell fish?
   if(A.music&&A.musicOn){A.music.volume=0.12;clearTimeout(A._duck);A._duck=setTimeout(()=>{if(A.music)A.music.volume=0.32},A.buf[k].duration*1000+150)}
   return true;
 }

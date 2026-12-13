@@ -1,7 +1,10 @@
 {
-  "name": "PERP BOY",
-  "short_name": "PERP BOY",
+  "name": "PERP BOY: PARIS PANIC",
+  "short_name": "PARIS PANIC",
+  "start_url": "/play",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#07090f",
   "theme_color": "#07090f",
   "icons": [
