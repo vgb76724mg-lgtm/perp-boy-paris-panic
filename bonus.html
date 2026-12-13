@@ -216,7 +216,7 @@ function audioUnlock(){
     if(A.ctx.resume)A.ctx.resume();
     A.unlocked=true;
   }catch(e){A.unlocked=false}
-  try{A.music=new Audio('assets/audio/music_track_1221_v2_vocals.mp3');A.music.loop=true;A.music.volume=0.32;A.music.preload='auto';
+  try{A.music=new Audio('assets/audio/music_paris_twilight_synth.mp3');A.music.loop=true;A.music.volume=0.32;A.music.preload='auto';
     if(A.musicOn){const p=A.music.play();if(p&&p.catch)p.catch(()=>{})}}catch(e){}
   loadVoices();
 }
